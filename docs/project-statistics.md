@@ -236,6 +236,16 @@ PowerShell versions on Ubuntu 26.04 ARM64.
 
 Documentation Impact: UpdateRequired; [Anleitung und Nachweis / guide and evidence](lh01/session-and-terminal.md#ubuntu-2604-arm64).
 
+### 2026-11-29 — LH-01-Prüfläufe auf `main` / LH-01 checks on `main`
+
+DE: Der LH-01-Nachweis verlinkt die erfolgreichen ARM64-Produktjobs und die
+GSDB-Regression auf Merge-Commit `c5ed07e`.
+
+EN: The LH-01 evidence links the successful ARM64 product jobs and GSDB
+regression on merge commit `c5ed07e`.
+
+Documentation Impact: UpdateRequired; [GitHub-Nachweis / GitHub evidence](lh01/session-and-terminal.md#github-nachweis-auf-main--github-evidence-on-main).
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->
@@ -246,25 +256,25 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 391307 lines |
+| Textbasis / Text base | 391330 lines |
 | Textdateien / Text files | 2836 |
 | Beobachtbarer Zeitraum / Observable period | 2025-12-07..2026-11-29 |
 | Aktivtage / Active days | 33 |
-| Relevante Commits / Relevant commits | 123 |
-| Zeilen je Aktivtag / Lines per active day | 11857.8 |
+| Relevante Commits / Relevant commits | 124 |
+| Zeilen je Aktivtag / Lines per active day | 11858.5 |
 | Peak-Tag im Fenster / Peak day in window | 2026-09-27 / 97728 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-04 / 159392 |
 | Laengste Serie / Longest streak | 8 days |
 | Speedup vs. 80 lines/day | 148.2x |
 | Speedup vs. 125 lines/day | 94.9x |
-| Methodik / Methodology | v2; source `5cb4552df32d` |
+| Methodik / Methodology | v2; source `b7c991c211b9` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.4% | 1689
 Tests                           [#...................]   2.9% | 11256
-Dokumentation / Documentation   [##############......]  71.0% | 277905
+Dokumentation / Documentation   [##############......]  71.0% | 277928
 Skripte / Scripts               [##..................]   8.9% | 34739
 Konfiguration / Configuration   [###.................]  16.7% | 65257
 Daten und Medien / Data and media [....................]   0.0% | 0
@@ -382,7 +392,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..20000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 125
-Visible repository [############........] 11857.8
+Visible repository [############........] 11858.5
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -408,6 +418,6 @@ DE: Das Fenster beginnt am 2025-12-07 und endet am 2026-11-29. Es enthaelt 33 ak
 | 2026-08 | 0 |
 | 2026-09 | 109576 |
 | 2026-10 | 296001 |
-| 2026-11 | 32110 |
+| 2026-11 | 32137 |
 
 <!-- project-statistics-v2:end -->
