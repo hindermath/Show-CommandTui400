@@ -63,7 +63,8 @@ Ergebnisse. Teststand `53f97a4f78bef0d1990d792d8e44ec06bfda8058` ist ein
 isolierter Prüfcommit auf Basis von `526ad55`. Der ABI-Test bestätigte 60 Byte
 und 32 Steuerzeichen. Der absichtlich ausgelöste Wiederherstellungsfehler S07
 lieferte wie erwartet `Fail`. Start, Beenden und Abbrechen bestanden zusätzlich
-mit den drei geprüften CI-Archiven. Die Ausführung auf GitHub Actions steht aus.
+mit den drei geprüften CI-Archiven. Die separaten GitHub-Ergebnisse stehen bei
+[PR #79](https://github.com/hindermath/Show-CommandTui400/pull/79/checks).
 
 EN: On 29 November 2026 all 20 cases matched their expected results in the
 Ubuntu 26.04.1 sandbox with `aarch64`, glibc 2.43, ARM64 PowerShell 7.6.9 and
@@ -71,7 +72,8 @@ Ubuntu 26.04.1 sandbox with `aarch64`, glibc 2.43, ARM64 PowerShell 7.6.9 and
 `53f97a4f78bef0d1990d792d8e44ec06bfda8058` is based on `526ad55`. The ABI probe
 confirmed 60 bytes and 32 control characters. The injected restoration failure
 S07 returned `Fail` as expected. Start, exit and cancel also passed with the
-three verified CI archives. The GitHub Actions run is pending.
+three verified CI archives. See the separate GitHub results for
+[PR #79](https://github.com/hindermath/Show-CommandTui400/pull/79/checks).
 
 **Documentation Impact: UpdateRequired.** DE: Für Entwickler und Prüfer führt
 der Leserpfad von Sitzung und Terminal über Build und Modulimport zur

@@ -14,7 +14,7 @@ int main(void)
            offsetof(struct termios, c_iflag), offsetof(struct termios, c_oflag),
            offsetof(struct termios, c_cflag), offsetof(struct termios, c_lflag),
            offsetof(struct termios, c_line), offsetof(struct termios, c_cc),
-           offsetof(struct termios, __ispeed), offsetof(struct termios, __ospeed),
+           offsetof(struct termios, c_ispeed), offsetof(struct termios, c_ospeed),
            sizeof(((struct termios *)0)->c_cc));
     return 0;
 }
