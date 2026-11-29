@@ -7,6 +7,8 @@ import argparse, hashlib, json, os, platform, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+# N01 starts with an empty package cache and performs the first locked restore.
+COLD_BUILD_TIMEOUT = 300
 SCENARIOS = {
     'N02': ['InputRedirect'], 'N03': ['Redirect'],
     'S01': ['Repeat'], 'S02': ['Normal', 'HiddenCursor'], 'S03': ['Cancel'],
@@ -28,8 +30,8 @@ def external(value):
     return path
 
 
-def run(command, log):
-    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=110)
+def run(command, log, timeout=110):
+    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     text = result.stdout + result.stderr
     text = text.replace(str(ROOT), '<checkout>').replace(str(Path.home()), '<user>')
     log.write_text(text, encoding='utf-8')
@@ -108,7 +110,8 @@ def main():
                 'result': proof['result'], 'diagnosticContractSatisfied': True})
     else:
         code, record = run(['pwsh', '-NoProfile', '-File', str(ROOT / 'tests/feasibility/lh01/Invoke-Lh01ContractProof.ps1'),
-            '-CaseId', args.case_id, '-BuildRoot', str(build)], case / 'contract.txt')
+            '-CaseId', args.case_id, '-BuildRoot', str(build)], case / 'contract.txt',
+            timeout=COLD_BUILD_TIMEOUT if args.case_id == 'N01' else 110)
         if code != 0 or record['caseId'] != args.case_id or record['result'] != 'Pass':
             raise RuntimeError('Build/model case failed')
         observations.append(record)

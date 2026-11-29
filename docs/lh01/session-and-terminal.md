@@ -6,6 +6,80 @@ DE: Für die ersten manuellen Build-, Import- und Bedienproben auf Mac A siehe
 EN: For first manual build, import and usage checks, see
 [Manual first run on Mac A](manual-smoke-test-maca.md).
 
+## Ubuntu 26.04 ARM64
+
+DE: Verwende eine ARM64-Ausgabe von PowerShell ab 7.6.4 unter Ubuntu 26.04
+mit glibc. Für den Build und den Test brauchst du das SDK aus `global.json`,
+Python 3 und einen C-Compiler (`cc`) mit glibc-Entwicklungsheadern. Starte `pwsh`
+in einem interaktiven VT-Terminal mit `TERM=xterm` oder `TERM=xterm-256color`
+und führe im Repository den folgenden Block aus. Das temporäre Buildverzeichnis
+liegt außerhalb des Checkouts. B01 vergleicht die C#-Struktur für den
+Terminalzustand mit dem nativen Linux-Header.
+
+EN: Use an ARM64 edition of PowerShell 7.6.4 or later on Ubuntu 26.04 with glibc.
+Build and verification require the SDK specified in `global.json`, Python 3
+and a C compiler (`cc`) with glibc development headers. Start `pwsh` in an
+interactive VT terminal with `TERM=xterm` or `TERM=xterm-256color` and run this
+block from the repository. The temporary build directory is outside the
+checkout. B01 compares the managed terminal state structure with the native
+Linux header.
+
+```powershell
+$proof = mktemp -d /tmp/show-commandtui400-arm64.XXXXXX
+if ($LASTEXITCODE -ne 0) { throw 'Unable to create proof directory' }
+$build = Join-Path $proof 'build'
+pwsh -NoProfile -File ./tests/feasibility/lh01/Invoke-Lh01ContractProof.ps1 -CaseId B01 -BuildRoot $build
+if ($LASTEXITCODE -ne 0) { throw 'LH-01 build or ABI check failed' }
+Import-Module (Join-Path $build 'ShowCommandTui400/bin/net10.0/ShowCommandTui400.psd1') -ErrorAction Stop
+Show-CommandTui400
+```
+
+DE: F1 öffnet die Hilfe, Alt+X beendet die Oberfläche. Starte das Cmdlet erneut
+und brich mit Strg+C ab. Prüfe nach beiden Durchläufen, ob dieselbe Sitzung
+wieder Eingaben annimmt. Für die automatisierte Suite in der Sandbox verwende
+aus einem sauberen Checkout den folgenden Befehl. `suite-result.json`
+dokumentiert Ubuntu-Version, Host-Architektur, PowerShell-Version und Commit.
+Die GitHub-Jobs auf `ubuntu-26.04-arm` führen dieselbe Suite im Pseudoterminal
+mit PowerShell 7.6.4, 7.6.6 und 7.7.0 aus und speichern eigene Belege.
+Praktische Terminal- und Barrierefreiheitsabnahmen bleiben gesondert.
+
+EN: F1 opens help and Alt+X exits. Start the cmdlet again and cancel with Ctrl+C.
+Check that the same shell accepts input after both runs. For the automated
+sandbox suite, run the following command from a clean checkout.
+`suite-result.json` records the Ubuntu version, host architecture, PowerShell
+version and commit. The `ubuntu-26.04-arm` GitHub jobs run the same suite in a
+pseudoterminal with PowerShell 7.6.4, 7.6.6 and 7.7.0 and keep separate evidence.
+Practical terminal and accessibility acceptance remain separate.
+
+```bash
+proof=$(mktemp -d /tmp/show-commandtui400-arm64.XXXXXX) &&
+  python3 tests/feasibility/lh01/run-product-suite.py \
+    --scope linux-arm64-sandbox --output-root "$proof/suite"
+```
+
+DE: Am 29.11.2026 erfüllten alle 20 Fälle in der Sandbox mit Ubuntu 26.04.1,
+`aarch64`, glibc 2.43, PowerShell 7.6.9 ARM64 und .NET 10.0.15 die erwarteten
+Ergebnisse. Teststand `53f97a4f78bef0d1990d792d8e44ec06bfda8058` ist ein
+isolierter Prüfcommit auf Basis von `526ad55`. Der ABI-Test bestätigte 60 Byte
+und 32 Steuerzeichen. Der absichtlich ausgelöste Wiederherstellungsfehler S07
+lieferte wie erwartet `Fail`. Start, Beenden und Abbrechen bestanden zusätzlich
+mit den drei geprüften CI-Archiven. Die separaten GitHub-Ergebnisse stehen bei
+[PR #79](https://github.com/hindermath/Show-CommandTui400/pull/79/checks).
+
+EN: On 29 November 2026 all 20 cases matched their expected results in the
+Ubuntu 26.04.1 sandbox with `aarch64`, glibc 2.43, ARM64 PowerShell 7.6.9 and
+.NET 10.0.15. The isolated verification commit
+`53f97a4f78bef0d1990d792d8e44ec06bfda8058` is based on `526ad55`. The ABI probe
+confirmed 60 bytes and 32 control characters. The injected restoration failure
+S07 returned `Fail` as expected. Start, exit and cancel also passed with the
+three verified CI archives. See the separate GitHub results for
+[PR #79](https://github.com/hindermath/Show-CommandTui400/pull/79/checks).
+
+**Documentation Impact: UpdateRequired.** DE: Für Entwickler und Prüfer führt
+der Leserpfad von Sitzung und Terminal über Build und Modulimport zur
+ARM64-Suite. EN: Developers and reviewers can follow session and terminal
+setup through build and module import to the ARM64 suite.
+
 ## DE — Historischer Stand T018–T036
 
 Der folgende Abschnitt beschreibt die erste gelieferte Generation. Aktuell ergänzt
