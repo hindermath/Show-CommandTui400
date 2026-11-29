@@ -236,6 +236,16 @@ PowerShell versions on Ubuntu 26.04 ARM64.
 
 Documentation Impact: UpdateRequired; [Anleitung und Nachweis / guide and evidence](lh01/session-and-terminal.md#ubuntu-2604-arm64).
 
+### 2026-11-29 — LH-01-Prüfläufe auf `main` / LH-01 checks on `main`
+
+DE: Der LH-01-Nachweis verlinkt die erfolgreichen ARM64-Produktjobs und die
+GSDB-Regression auf Merge-Commit `c5ed07e`.
+
+EN: The LH-01 evidence links the successful ARM64 product jobs and GSDB
+regression on merge commit `c5ed07e`.
+
+Documentation Impact: UpdateRequired; [GitHub-Nachweis / GitHub evidence](lh01/session-and-terminal.md#github-nachweis-auf-main--github-evidence-on-main).
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->

@@ -75,10 +75,33 @@ S07 returned `Fail` as expected. Start, exit and cancel also passed with the
 three verified CI archives. See the separate GitHub results for
 [PR #79](https://github.com/hindermath/Show-CommandTui400/pull/79/checks).
 
+### GitHub-Nachweis auf `main` / GitHub evidence on `main`
+
+DE: Am 29.11.2026 wurden beide GitHub-Actions-Läufe nach dem Merge von PR #79
+auf `main` durch einen Push ausgelöst. GitHub meldet für beide Läufe `success`+auf Commit `c5ed07edb8f4e0ec219dce95bd913ac3d76cee22`. Alle sieben Produktjobs
+waren grün, darunter die drei ARM64-Jobs. Die GSDB-Regression war auf allen
+drei Plattformen erfolgreich, ebenso die separate Prüfung der Quellnavigation.
+Die Ergebnisse belegen die ausgeführten automatisierten Prüfungen. Die
+praktische Terminal- und Barrierefreiheitsabnahme bleibt gesondert.
+
+EN: On 29 November 2026 a push to `main` triggered both GitHub Actions runs
+after PR #79 was merged. GitHub reports `success` for both runs on commit
+`c5ed07edb8f4e0ec219dce95bd913ac3d76cee22`. All seven product jobs passed,
+including the three ARM64 jobs. The GSDB regression passed on all three
+platforms, as did the separate source navigation check. These results cover
+the automated checks that ran. Practical terminal and accessibility acceptance
+remains separate.
+
+| Prüfung / Check | Erfolgreiche Jobs / Successful jobs | GitHub Actions |
+| --- | --- | --- |
+| LH-01 auf Ubuntu 26.04 ARM64 / LH-01 on Ubuntu 26.04 ARM64 | PowerShell [7.6.4](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128863/job/141393926309), [7.6.6](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128863/job/141393926469), [7.7.0](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128863/job/141393926335) | [LH-01 Product Automation](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128863) |
+| GSDB 3.4.4 | [Ubuntu 22.04](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128858/job/141393926036), [macOS 15](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128858/job/141393925994), [Windows Server 2022](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128858/job/141393926069) und Quellnavigation / and source navigation | [GSDB Pilot Contracts](https://github.com/hindermath/Show-CommandTui400/actions/runs/46278128858) |
+
 **Documentation Impact: UpdateRequired.** DE: Für Entwickler und Prüfer führt
 der Leserpfad von Sitzung und Terminal über Build und Modulimport zur
-ARM64-Suite. EN: Developers and reviewers can follow session and terminal
-setup through build and module import to the ARM64 suite.
+ARM64-Suite und zu den GitHub-Nachweisen. EN: Developers and reviewers can
+follow session and terminal setup through build and module import to the
+ARM64 suite and GitHub evidence.
 
 ## DE — Historischer Stand T018–T036
 
