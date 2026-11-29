@@ -223,6 +223,19 @@ project .npmrc path can no longer redirect the later cleanup. No Spec Kit run
 is added.
 
 Documentation Impact: UpdateRequired; [Nachweis / evidence](documentation-impact/npm-cache-boundary-2026-11-13.json).
+
+### 2026-11-29 — Linux ARM64 für LH-01 / Linux ARM64 for LH-01
+
+DE: Der Linux-Terminaladapter unterstützt glibc auf ARM64. In der Ubuntu-Sandbox
+entsprachen alle 20 LH-01-Prüffälle ihrer Erwartung. Der Produktworkflow prüft
+künftig drei PowerShell-Versionen auf Ubuntu 26.04 ARM64.
+
+EN: The Linux terminal adapter supports glibc on ARM64. All 20 LH-01 cases met
+their expectations in the Ubuntu sandbox. The product workflow adds three
+PowerShell versions on Ubuntu 26.04 ARM64.
+
+Documentation Impact: UpdateRequired; [Anleitung und Nachweis / guide and evidence](lh01/session-and-terminal.md#ubuntu-2604-arm64).
+
 ## Gesamtstatistik / Overall Statistics
 
 <!-- project-statistics-v2:begin -->

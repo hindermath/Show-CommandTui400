@@ -43,10 +43,16 @@ $previousEnvironment=@{}
 foreach($name in $isolatedEnvironment.Keys){$previousEnvironment[$name]=[Environment]::GetEnvironmentVariable($name);[Environment]::SetEnvironmentVariable($name,$isolatedEnvironment[$name])}
 Push-Location $root
 try {
-    & dotnet build tests/ShowCommandTui400.Tests/ShowCommandTui400.Tests.csproj -p:RestoreLockedMode=true "-p:RestoreConfigFile=$(Join-Path $root 'src/ShowCommandTui400/NuGet.Config')" "-p:LH01BuildRoot=$build" | Out-Host
+    $buildProperties = @('-p:RestoreLockedMode=true', "-p:RestoreConfigFile=$(Join-Path $root 'src/ShowCommandTui400/NuGet.Config')", "-p:LH01BuildRoot=$build")
+    & dotnet build tests/ShowCommandTui400.Tests/ShowCommandTui400.Tests.csproj @buildProperties | Out-Host
     if($LASTEXITCODE -ne 0){throw 'Locked build failed'}
     if($CaseId -eq 'B01'){
-        & python3 (Join-Path $PSScriptRoot 'assert-no-powershell-runtime.py') --assets (Join-Path $build 'ShowCommandTui400/obj/project.assets.json') --output (Join-Path $build 'ShowCommandTui400/bin/net10.0') | Out-Host
+        # Some SDK environments redirect intermediate files independently of build outputs.
+        $assets = & dotnet msbuild src/ShowCommandTui400/ShowCommandTui400.csproj @buildProperties -getProperty:ProjectAssetsFile
+        if ($LASTEXITCODE -ne 0 -or @($assets).Count -ne 1 -or -not (Test-Path -LiteralPath $assets -PathType Leaf)) {
+            throw 'Unable to resolve evaluated project assets file'
+        }
+        & python3 (Join-Path $PSScriptRoot 'assert-no-powershell-runtime.py') --assets $assets --output (Join-Path $build 'ShowCommandTui400/bin/net10.0') | Out-Host
         if($LASTEXITCODE -ne 0){throw 'PowerShell runtime boundary failed'}
     }
     Import-Module (Join-Path $build 'ShowCommandTui400/bin/net10.0/ShowCommandTui400.psd1')
@@ -64,7 +70,18 @@ $lh01TerminalLifecycleTests = $proofAssembly.GetType('ShowCommandTui400.Tests.Te
 
     $checks=@($lh01SecurityBoundaryTests::Run()) + @($lh01EntryBoundaryTests::Run())
     if($CaseId -eq 'B01'){$checks+=@($lh01TerminalLifecycleTests::Run());$checks+=@($lh01ActionContractTests::Run());$checks+=@($lh01KeyBindingTests::Run());$checks+=@($lh01AccessibleStateTests::Run());$checks+=@($lh01ResizeStateTests::Run())}
+    $termiosLayout = $null
     if ($CaseId -eq 'B01') {
+        if ($IsLinux) {
+            $probe = Join-Path $build 'linux-termios-layout'
+            & cc -std=c11 -Wall -Wextra -Werror (Join-Path $PSScriptRoot 'linux-termios-layout.c') -o $probe
+            if ($LASTEXITCODE -ne 0) { throw 'Linux termios probe compilation failed' }
+            $probeOutput = & $probe
+            if ($LASTEXITCODE -ne 0) { throw 'Linux termios probe failed' }
+            $termiosLayout = [int[]]$probeOutput
+            $lh01TerminalLifecycleTests::AssertLinuxTermiosLayout($termiosLayout)
+            $checks += 'LINUX01-native-termios-layout'
+        }
         # DE: Die neue JSON-Bibliothek darf weder Host-JSON noch die gemeinsame PowerShell-API ersetzen.
         # EN: The new JSON library must replace neither host JSON nor the shared PowerShell API.
         $hostJson = [System.Text.Json.JsonSerializer].Assembly
@@ -87,5 +104,5 @@ $lh01TerminalLifecycleTests = $proofAssembly.GetType('ShowCommandTui400.Tests.Te
     if($CaseId -ne 'B01' -and $CaseId -notin $checks){throw 'Requested negative contract not observed'}
     $outcome=switch($CaseId){'B01'{'LockedBuildAndContractTestsPass'} 'N05'{'RejectedWithoutDomainEffect'} 'N06'{'RejectedBeforeInit'} 'N07'{'SafeDisplayWithoutControlInjection'} default{'RejectedWithoutStateChange'}}
     if(Test-Path (Join-Path $build 'ShowCommandTui400/bin/net10.0/System.Management.Automation.dll')){throw 'Host assembly copied unexpectedly'}
-    @{caseId=$CaseId;result='Pass';outcome=$outcome;scope='model/native doubles only; no GUI or foreign-platform proof';checks=$checks;hostAssembliesRedistributed=(Test-Path (Join-Path $build 'ShowCommandTui400/bin/net10.0/System.Management.Automation.dll'))}|ConvertTo-Json -Depth 8 -Compress
+    @{caseId=$CaseId;result='Pass';outcome=$outcome;scope='build and noninteractive contracts';checks=$checks;linuxTermiosLayout=$termiosLayout;hostAssembliesRedistributed=(Test-Path (Join-Path $build 'ShowCommandTui400/bin/net10.0/System.Management.Automation.dll'))}|ConvertTo-Json -Depth 8 -Compress
 }finally{Pop-Location;foreach($name in $previousEnvironment.Keys){[Environment]::SetEnvironmentVariable($name,$previousEnvironment[$name])}}

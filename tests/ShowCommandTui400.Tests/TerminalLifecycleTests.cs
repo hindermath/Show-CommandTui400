@@ -10,6 +10,16 @@ public static class TerminalLifecycleTests
         public void Activate() { Activations++; }
         public void Dispose() { Disposals++; if (fail) throw new IOException("synthetic restore failure"); }
     }
+
+    public static void AssertLinuxTermiosLayout(int[] nativeLayout)
+    {
+        int[] managedLayout = LinuxTerminalLease.LinuxTerminal.GetTermiosLayout();
+        if (!managedLayout.SequenceEqual(nativeLayout))
+            throw new InvalidOperationException($"Linux termios layout mismatch: C={string.Join(',', nativeLayout)}, C#={string.Join(',', managedLayout)}");
+        if (!LinuxTerminalLease.IsSupportedPlatform())
+            throw new InvalidOperationException("Linux glibc platform rejected despite matching termios layout");
+    }
+
     public static string[] Run()
     {
         var passed = new List<string>();

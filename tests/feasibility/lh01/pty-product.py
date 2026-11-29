@@ -1,5 +1,5 @@
 """DE: Synthetischer Unix-PTY-Produkttest. EN: Synthetic Unix PTY product test."""
-import argparse, hashlib, json, os, sys, time
+import argparse, hashlib, json, os, platform, sys, time
 from terminal_transport import UnixTerminal, WindowsTerminal
 from pathlib import Path
 from terminal_probes import TerminalProbes
@@ -76,6 +76,9 @@ try:
     ok=not timeout and exit_code==expected_exit and parsed is not None and parsed['ContextUnchanged']
     if args.scenario not in ('Redirect','InputRedirect','BindingConflict','NegativeSecurity'):
         ok=ok and parsed['ShellReadback']=='LH01_ACK' and parsed['NativeRestore']['ConfiguredEqual']
+        if sys.platform == 'linux':
+            linux_platform = {'aarch64': 'Linux-glibc-arm64', 'x86_64': 'Linux-glibc-x64'}.get(platform.machine())
+            ok = ok and parsed['NativeRestore']['Platform'] == linux_platform and parsed['NativeRestore']['RawEqual']
     if os.name!='nt' and args.scenario in ('Normal','Repeat','Cancel'):
         ok=ok and b'\x1b[?25h' in raw
     if args.scenario in ('Redirect','InputRedirect'):

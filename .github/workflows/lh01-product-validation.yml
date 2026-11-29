@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   product:
-    name: LH-01 product (${{ matrix.os }}${{ matrix.powershell == '7.7.0' && ', PowerShell 7.7' || '' }})
+    name: LH-01 product (${{ matrix.os }}${{ matrix.os == 'ubuntu-26.04-arm' && format(', PowerShell {0}', matrix.powershell) || matrix.powershell == '7.7.0' && ', PowerShell 7.7' || '' }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -19,6 +19,13 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
         powershell: ['7.6.6', '7.7.0']
+        include:
+          - os: ubuntu-26.04-arm
+            powershell: '7.6.4'
+          - os: ubuntu-26.04-arm
+            powershell: '7.6.6'
+          - os: ubuntu-26.04-arm
+            powershell: '7.7.0'
     env:
       PYTHONUTF8: '1'
     steps:
@@ -33,17 +40,24 @@ jobs:
         shell: pwsh
         env:
           POWERSHELL_VERSION: ${{ matrix.powershell }}
+          EXPECTED_RUNNER_ARCH: ${{ matrix.os == 'ubuntu-26.04-arm' && 'ARM64' || 'X64' }}
         run: |
           $ErrorActionPreference = 'Stop'
           $version = $env:POWERSHELL_VERSION
           $windows = $env:RUNNER_OS -eq 'Windows'
-          $asset = if ($windows) { "PowerShell-$version-win-x64.zip" } else { "powershell-$version-linux-x64.tar.gz" }
+          if ($env:RUNNER_ARCH -cne $env:EXPECTED_RUNNER_ARCH) { throw 'Unexpected runner architecture' }
+          $arch = $env:EXPECTED_RUNNER_ARCH.ToLowerInvariant()
+          $asset = if ($windows) { "PowerShell-$version-win-$arch.zip" } else { "powershell-$version-linux-$arch.tar.gz" }
           $digests = @{
             'PowerShell-7.6.6-win-x64.zip' = '02fe458be20493fbdf43f61ea20610b811ee6c738ab1676c61b9cfcd1a33c860'
             'powershell-7.6.6-linux-x64.tar.gz' = 'ddbc4a2d113bbd46d283cfedcbcd117a70caefd7673f41f2b4e0000badf103bc'
             'PowerShell-7.7.0-win-x64.zip' = '7c74e03b20a75b59715847439d046a6214b1863ee79b187872980f139bb4a05f'
             'powershell-7.7.0-linux-x64.tar.gz' = 'c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb'
+            'powershell-7.6.4-linux-arm64.tar.gz' = 'd4ef2382fa452f2ccbdb48a01adbbce9ed64954872123970c16be6d086d1224b'
+            'powershell-7.6.6-linux-arm64.tar.gz' = '924829e54c983648f6f1419a2dc7f9433c861b2fb5bd57736ff096c24f133729'
+            'powershell-7.7.0-linux-arm64.tar.gz' = 'e59c89776eaa59790d44b3edd14277435225ab08b6e7603763101b89de83d935'
           }
+          if (-not $digests.ContainsKey($asset)) { throw 'PowerShell release digest missing' }
           $archive = Join-Path $env:RUNNER_TEMP $asset
           Invoke-WebRequest "https://github.com/PowerShell/PowerShell/releases/download/v$version/$asset" -OutFile $archive
           if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -cne $digests[$asset]) { throw 'PowerShell release digest mismatch' }
@@ -59,8 +73,17 @@ jobs:
           $hostRoot | Out-File $env:GITHUB_PATH -Append -Encoding utf8
       - name: Negative cases then locked build and synthetic terminal sessions
         shell: pwsh
+        env:
+          POWERSHELL_VERSION: ${{ matrix.powershell }}
         run: |
           $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.ToString() -cne $env:POWERSHELL_VERSION) { throw 'Staged PowerShell version not active' }
+          if ($env:RUNNER_ARCH -eq 'ARM64') {
+            if ((uname -m) -cne 'aarch64' -or $LASTEXITCODE -ne 0 -or
+                [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne 'Arm64') {
+              throw 'Linux ARM64 runner and PowerShell process required'
+            }
+          }
           python3 tests/feasibility/lh01/run-product-suite.py --scope ci --output-root (Join-Path $env:RUNNER_TEMP 'lh01-product-proof')
           if ($LASTEXITCODE -ne 0) { throw 'Product automation failed; inspect retained evidence' }
           if (git status --porcelain) { throw 'Product test changed source checkout' }
