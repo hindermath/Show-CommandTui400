@@ -53,3 +53,21 @@ The cmdlet name and minimum PowerShell 7.6.4 remain unchanged. The loader is int
 bootstrap infrastructure. Contracts check private JSON and shared PowerShell assembly
 identity; host compatibility is tested with PowerShell 7.6 and 7.7. Physical terminal
 and assistive-technology acceptance stays separate from synthetic PTY evidence.
+
+## LH-01-Paketpflege für Dezember 2026 / LH-01 package maintenance for December 2026
+
+DE: Der NuGet-Audit meldete für das ausgelieferte `System.Text.Json` 11.0.0
+[CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) und
+[CVE-2026-136570](https://github.com/advisories/GHSA-mr7c-36pq-2g89). Das
+Produktprojekt bindet die korrigierte Ausgabe 11.0.1 direkt. Die Lockdateien
+für Produkt und Tests dokumentieren die aufgelöste Version. Die Prüfaussage
+bezieht sich auf das gebaute Modul. Die eingesetzte PowerShell und ihre
+.NET-Laufzeit folgen ihren eigenen Sicherheitsmeldungen.
+
+EN: The NuGet audit reported
+[CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) and
+[CVE-2026-136570](https://github.com/advisories/GHSA-mr7c-36pq-2g89) in the
+shipped `System.Text.Json` 11.0.0 package. The product project pins the fixed
+11.0.1 release. The product and test lock files record the resolved version.
+This evidence covers the built module. The installed PowerShell and its
+.NET runtime follow their own security advisories.

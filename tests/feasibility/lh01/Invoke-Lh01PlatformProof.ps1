@@ -102,9 +102,11 @@ try {
     foreach($requiredFile in @('src/ShowCommandTui400/ShowCommandTui400.csproj','src/ShowCommandTui400/packages.lock.json','tests/ShowCommandTui400.Tests/ShowCommandTui400.Tests.csproj','tests/ShowCommandTui400.Tests/packages.lock.json','tests/feasibility/lh01/session-contract.ps1')){[void](Resolve-BoundPath $requiredFile)}
     if($PSVersionTable.PSVersion -lt [semver]'7.6.4'){$blockers.Add('PowerShell 7.6.4+ required')}
     $sdk=Get-Command dotnet -CommandType Application -ErrorAction SilentlyContinue|Select-Object -First 1
-    if(-not $sdk){$blockers.Add('NET10 SDK missing')}else{
-        $sdks=& $sdk.Source --list-sdks
-        if($LASTEXITCODE -ne 0 -or -not @($sdks|Where-Object {$_ -match '^10\.0\.'}).Count){$blockers.Add('NET10 SDK required')}
+    if(-not $sdk){$blockers.Add('NET11 SDK missing')}else{
+        $sdkVersion=& $sdk.Source --version
+        if($LASTEXITCODE -ne 0 -or $sdkVersion -notmatch '^11\.0\.'){$blockers.Add('NET11 SDK required')}
+        $runtimes=& $sdk.Source --list-runtimes
+        if($LASTEXITCODE -ne 0 -or -not ($runtimes -match '^Microsoft\.NETCore\.App 10\.0\.')){$blockers.Add('NET10 runtime required')}
     }
     $python=Get-Command python3 -CommandType Application -ErrorAction SilentlyContinue|Select-Object -First 1
     if(-not $python){$blockers.Add('Python3 missing')}else{
