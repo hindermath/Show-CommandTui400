@@ -36,11 +36,11 @@ and Visual Studio, with separate platform evidence.
 ## Koordinierter Governance-Pilot / Coordinated governance pilot
 
 Die [gebundenen Quellen und Prüfgrenzen](docs/maintenance/coordinated-governance-oct03.md)
-beschreiben das aktualisierte 14er-Profil und das Wartungspaket aus Home Baseline
+beschreiben das damalige 14er-Profil und das Wartungspaket aus Home Baseline
 #317. Installation startet keine Produktimplementierung; die technische Lieferung
 und die spätere praktische Prozessabnahme sind getrennt.
 
-The integration record binds the updated fourteen-preset profile and approved
+The integration record binds the earlier fourteen-preset profile and approved
 maintenance files. Installation starts no implementation; technical delivery
 and later practical process acceptance remain separate.
 
@@ -121,7 +121,7 @@ the keyboard. The linked interaction concept contains the domain details.
 - Eigenständiges **Level-2-Repository** mit gemeinsamer Agenten-Guidance,
   Wartungswerkzeugen, Hooks und Secret-Scanning.
 - **Spec Kit 0.12.8**, fünf Integrationen für Codex, Claude, Copilot,
-  OpenCode und Antigravity sowie **14 versionsgebundene Governance-Presets**.
+  OpenCode und Antigravity sowie **15 versionsgebundene Governance-Presets**.
 - Werkzeuge für Lastenheft-Erstellung, Review und Abhängigkeitsverwaltung.
 - Intake Authoring Governance **v0.3.5** korrigiert die Prüfung von Receipts
   der eigenen Generatorvorlage; [Update-Nachweis](docs/maintenance/intake-authoring-v035.md).
@@ -143,7 +143,7 @@ Produktarchitektur nicht fest.
 
 The repository has shared agent guidance, maintenance tools, hooks and secret
 scanning. Spec Kit 0.12.8 provides five integrations (Codex, Claude, Copilot,
-OpenCode and Antigravity) and fourteen pinned governance presets. Authoring
+OpenCode and Antigravity) and fifteen pinned governance presets. Authoring
 0.3.5 fixes validation of receipts from its own generator. Authoring, review and
 dependency tools are installed. CI checks setup, PowerShell scripts and the
 bundled Home Baseline maintenance TUI. Main is protected and automatic Copilot
@@ -275,3 +275,19 @@ damit nicht beschlossen.
 
 MIT, as with TinyCalc and TinyPl0. TuiVision is a reference for repository
 rules and intake structure; no technical dependency has been selected.
+
+<!-- fleet-standard-2026-12 -->
+## Spec-Kit-Governance-Presets / Spec Kit Governance Presets
+
+DE: Das verbindliche Profil `constitution-fifteen-governance-presets`
+enthält 15 Presets. [Die Projektverfassung](constitution.md) nennt die
+Versionen und Prioritäten. Prüfe den lokalen Stand mit `specify preset list`.
+Frühere Pilotberichte dokumentieren den damaligen Stand. Eine Installation
+startet keinen autonomen Lauf und erteilt keine Freigabe.
+
+EN: The required `constitution-fifteen-governance-presets` profile contains
+15 presets. The [project constitution](constitution.md) lists versions and
+priorities. Check the local installation with `specify preset list`.
+Earlier pilot reports describe their historical state. Installation starts
+no autonomous run and grants no approval.
+<!-- /fleet-standard-2026-12 -->
