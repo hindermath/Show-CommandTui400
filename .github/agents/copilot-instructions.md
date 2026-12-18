@@ -56,18 +56,18 @@ defaults. Comments explain rationale and boundaries.*
 
 ## Spec Kit und Prüfungen / Spec Kit and Checks
 
-Explizites Projektprofil: `project-statistics-fourteen-governance-presets`.
-Versionsquelle: `scripts/config/spec-kit-project-statistics-governance-presets.json`.
+Explizites Projektprofil: `constitution-fifteen-governance-presets`.
+Versionsquelle: `scripts/config/spec-kit-constitution-governance-presets.json`.
 Installierte Integrationen: `agy`, `opencode`, `claude`, `copilot`, `codex`.
-Der globale Flottenstandard bleibt unverändert. Installation allein ist kein
+Installation allein ist kein
 Security-, A11Y-, Feature- oder Feldabnahmenachweis.
 
-*Use the explicit fourteen-preset project profile and its version matrix.
-The five integrations are installed; the fleet default is unchanged.
+*Use the canonical fifteen-preset project profile and its version matrix.
+The five integrations are installed.
 Installation alone proves no security, accessibility, feature or field acceptance.*
 
 ```bash
-bash scripts/install-spec-kit-governance-presets.sh --repo . --preset-config scripts/config/spec-kit-project-statistics-governance-presets.json --check-only
+bash scripts/install-spec-kit-governance-presets.sh --repo . --preset-config scripts/config/spec-kit-constitution-governance-presets.json --check-only
 bash scripts/scan-agent-secrets.sh --fail-on-high .
 bash scripts/check-homogeneity.sh --dry-run --no-patch .
 bash scripts/render-project-statistics.sh --repo . --check-only
@@ -152,8 +152,8 @@ management and platform acceptance remain LH-00 requirements, not authoring resu
 
 ## Governance-Pilot und Liefergrenzen / Governance pilot and delivery boundaries
 
-DE: Das 14er-Profil bindet Security 0.7.4, Assurance 0.1.8, Architecture 0.6.5 und Intake
-Authoring 0.3.10 / Review 0.2.7 / Sequencing 0.2.13. Produkt, Werkzeuge und
+DE: Das 15er-Profil bindet Security 0.7.5, Assurance 0.1.11, Architecture 0.6.6 und Intake
+Authoring 0.3.14 / Review 0.2.9 / Sequencing 0.2.14. Produkt, Werkzeuge und
 Organisation werden regulatorisch getrennt bewertet; Ausbildungszweck und
 AI-SBOM N/A ersetzen keine DS-GVO-/KI-VO-Anwendbarkeitspruefung.
 Unbekannte Rollen, Jurisdiktionen oder direkte/vertragliche Pflichten bleiben Open.
@@ -165,7 +165,7 @@ public Level-2-Piloten. C (restliche public Level-2-Verbraucher) und D
 (restliche Flotte) brauchen jeweils einen separaten Auftrag. Admin-Bypass
 ersetzt keine technische Pruefung. Installation startet keine Implementierung.
 
-EN: The fourteen-preset profile binds the six released versions above.
+EN: The fifteen-preset profile includes the six released versions above.
 Assess product, tooling and organisation separately; unknown regulatory
 scope remains Open. Education and AI-SBOM N/A are not blanket exemptions.
 Review the original six presets plus Assurance every 3 October, next
@@ -216,3 +216,27 @@ practical limits. Readiness tasks grant no product execution. Preserve standalon
 pilot, separate LH-02 authority/completion and full LH-00 acceptance order.
 Physical terminals/screen readers remain Deferred; Braille hardware Excluded with
 owner rationale. Never claim conformity or complete acceptance.
+
+<!-- project-statistics-pilot:begin -->
+## Einheitliches Fleet-Profil / Shared fleet profile
+
+DE: Level 0 und alle kanonischen Level-1/2-Ziele verwenden
+`constitution-fifteen-governance-presets`. Die 15 Presets enthalten
+`secure-development-assurance-governance` v0.1.11 (Priorität 15),
+`project-statistics-governance` v0.1.5 (90) und
+`constitution-governance` v0.1.5 (5). Die Quellrepos der Klasse
+`preset` bleiben ausgeschlossen. Für Verfassungsbefehle auf Level 1/2
+eine vertrauenswürdige Level-0-Quelle wählen. Installation ändert keine
+Verfassung und startet weder Messung noch Rollout. Die bestehende Statistik
+bleibt maßgeblich. Keine Bewertung von Lernenden durch Statistik.
+
+EN: Level 0 and all canonical Level 1/2 targets use
+`constitution-fifteen-governance-presets`. The 15 presets include
+`secure-development-assurance-governance` v0.1.11 (priority 15),
+`project-statistics-governance` v0.1.5 (90) and
+`constitution-governance` v0.1.5 (5). Source repositories in the
+`preset` class stay excluded. Select a trusted Level 0 source for
+constitution commands on Levels 1/2. Installation does not change a
+constitution or start measurement or rollout. Existing statistics stay
+authoritative. Never use statistics to rate learners.
+<!-- project-statistics-pilot:end -->

@@ -42,7 +42,7 @@ jobs:
           foreach ($path in @('.agents/skills/speckit-intake-create/SKILL.md','.claude/skills/speckit-intake-create/SKILL.md','.opencode/commands/speckit.intake-create.md','.github/agents/speckit.intake-create.agent.md')) {
             if (-not (Test-Path -LiteralPath $path)) { throw "Missing intake command: ${path}" }
           }
-          $matrix = Get-Content scripts/config/spec-kit-project-statistics-governance-presets.json -Raw | ConvertFrom-Json
+          $matrix = Get-Content scripts/config/spec-kit-constitution-governance-presets.json -Raw | ConvertFrom-Json
           $installed = (Get-Content .specify/presets/.registry -Raw | ConvertFrom-Json -AsHashtable).presets
           if ($installed.Count -ne $matrix.presets.Count) { throw 'Preset count differs' }
           foreach ($preset in $matrix.presets) {
