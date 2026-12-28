@@ -16,10 +16,8 @@ Standardbranch `main`. Der lokale Klon liegt unter
 `~/RiderProjects/Show-CommandTui400`.
 
 Das [Bedienkonzept](Bedienkonzept.md) bleibt die fachliche Baseline. Die
-[Lastenheft-Reihenfolge](Lastenheft-Plan.md) bleibt verbindlich. Es existiert
-noch keine Produktimplementierung. LH-01 wählt managed C#14, Host-.NET10/net10.0,
-Terminal.Gui2.5.0/dotnet, Mindest-PowerShell7.6.4 und in-process PSCmdlet;
-[ADRs](architecture/decisions/002-lh01-language-msl.md) begründen die getrennten Entscheidungen. Die mitgelieferte
+[Lastenheft-Reihenfolge](Lastenheft-Plan.md) bleibt verbindlich. Die [Projektdatei](../src/ShowCommandTui400/ShowCommandTui400.csproj) für LH-01 verwendet C# 14, `net10.0` und Terminal.Gui 2.6.0. Das Cmdlet läuft in PowerShell ab 7.6.4. Die
+[Entscheidungsprotokolle (ADRs)](architecture/decisions/002-lh01-language-msl.md) begründen die getrennten Entscheidungen. Die mitgelieferte
 .NET-basierte Wartungs-TUI gehört zu Home Baseline und entscheidet nicht über
 die Produktsprache.
 
@@ -39,8 +37,7 @@ Anforderungen von LH-00.
 
 This is an independent Level-2 project in RiderProjects, sourced from
 hindermath/Show-CommandTui400 on main. The interaction concept and intake order
-are binding. No product implementation exists; language, framework, minimum
-PowerShell version and session integration remain undecided. The bundled .NET
+are binding. LH-01 implements the session entry point in C# 14 with `net10.0` and Terminal.Gui 2.6.0. The cmdlet runs in PowerShell 7.6.4 or later. The bundled .NET
 maintenance TUI belongs to Home Baseline. LH-00 was created using the linked
 policy and profile. An intake is a requirements document; a receipt binds sources
 and content with hashes. Authoring creates the document; review is a separate
@@ -601,7 +598,11 @@ separately commission LH-01 authoring and distinct review. Language/MSL stay unk
 evaluate C# with feasibility/architecture evidence in LH-01. Setup CI and existing
 Linux-only maintenance checks do not prove product platform acceptance.
 
-## Aktueller LH-01-Startentwurf 09.10.2026 / Current LH-01 readiness
+## Früherer LH-01-Startentwurf 09.10.2026 / Historical LH-01 readiness
+
+Die folgenden Angaben zeigen den damaligen Plan. Die aktuellen Paketversionen stehen in der [Projektdatei](../src/ShowCommandTui400/ShowCommandTui400.csproj).
+
+The following text records the original plan. See the [project file](../src/ShowCommandTui400/ShowCommandTui400.csproj) for current versions.
 
 LH-01 ist erstellt, spezifiziert, geplant und hat eine Aufgabenliste. Gewählte
 Technik: managed C#14, Host-.NET10, Terminal.Gui2.5.0/dotnet ohne ANSI-Fallback,

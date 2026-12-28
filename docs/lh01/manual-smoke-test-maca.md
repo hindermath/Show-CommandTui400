@@ -1,5 +1,9 @@
 # Manueller Einstieg auf Mac A / Manual first run on Mac A
 
+Öffne das Terminal in deiner lokalen Kopie von `Show-CommandTui400`. Prüfe dort die SDK-Version.
+
+Open the terminal in your local `Show-CommandTui400` checkout. Check the SDK version there.
+
 ## DE — Zweck und Voraussetzungen
 
 Diese Kurzanleitung zeigt die ersten einfachen Bedienproben für
@@ -7,7 +11,7 @@ Diese Kurzanleitung zeigt die ersten einfachen Bedienproben für
 keine bereits ausgeführten Tests oder formale Plattformabnahme.
 
 Benötigt werden ein interaktives Terminal, PowerShell mindestens 7.6.4 mit
-Host-.NET10 und das .NET10-SDK. Unix verlangt `TERM=xterm` oder
+Host-.NET10 und das .NET SDK 11 laut `global.json`. Unix verlangt `TERM=xterm` oder
 `TERM=xterm-256color` und Virtual-Terminal-Unterstützung. Keine Ein-/Ausgabe
 umleiten und das Cmdlet nicht in eine Pipeline einbetten.
 
@@ -36,13 +40,16 @@ $Host.Name                    # Erwartet: ConsoleHost
 [Environment]::Version        # Erwartet: .NET 10
 $env:TERM                     # xterm oder xterm-256color
 
-dotnet --version              # .NET10-SDK erforderlich
+dotnet --version              # .NET SDK 11 erforderlich
 ```
 
 ### 2. Produkt bauen und Modul importieren
 
 ```powershell
-Set-Location /Users/thorstenhindermann/RiderProjects/Show-CommandTui400
+$root = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw 'Open your Show-CommandTui400 checkout first.' }
+Set-Location -LiteralPath $root
+if (-not (Test-Path ./ShowCommandTui400.sln)) { throw 'Expected Show-CommandTui400.sln' }
 
 $manualBuild = "/private/tmp/lh01-manual-$([guid]::NewGuid().ToString('N'))"
 
@@ -141,8 +148,8 @@ This guide provides the first manual checks for `Show-CommandTui400` on Mac A,
 a MacBook Air M2 2023. It records instructions, not completed tests or formal
 platform acceptance.
 
-Require an interactive terminal, PowerShell7.6.4+ on host .NET10 and the .NET10
-SDK. Unix requires TERM=xterm or xterm-256color and virtual-terminal support.
+Require an interactive terminal, PowerShell7.6.4+ on host .NET10 and the .NET 11
+SDK from `global.json`. Unix requires TERM=xterm or xterm-256color and virtual-terminal support.
 Do not redirect input/output or invoke the cmdlet through a pipeline.
 
 Locked restore may download packages from nuget.org. Build output uses a new
@@ -169,13 +176,16 @@ $Host.Name                    # Expected: ConsoleHost
 [Environment]::Version        # Expected: .NET 10
 $env:TERM                     # xterm or xterm-256color
 
-dotnet --version              # Requires .NET10 SDK
+dotnet --version              # Requires .NET 11 SDK
 ```
 
 ### 2. Build and import the module
 
 ```powershell
-Set-Location /Users/thorstenhindermann/RiderProjects/Show-CommandTui400
+$root = git rev-parse --show-toplevel
+if ($LASTEXITCODE -ne 0) { throw 'Open your Show-CommandTui400 checkout first.' }
+Set-Location -LiteralPath $root
+if (-not (Test-Path ./ShowCommandTui400.sln)) { throw 'Expected Show-CommandTui400.sln' }
 
 $manualBuild = "/private/tmp/lh01-manual-$([guid]::NewGuid().ToString('N'))"
 
