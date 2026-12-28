@@ -60,6 +60,11 @@ stats_header() {
   cat <<'EOF'
 # Statistiken / Statistics
 
+## Überblick / Overview
+
+DE: Der Prozentwert zeigt den Anteil bestandener Prüfungen bei der Messung.
+EN: The percentage shows the share of checks that passed at the time of measurement.
+
 | Datum / Date | Compliance-Score | Fortschritt / Progress |
 |---|---|---|
 EOF

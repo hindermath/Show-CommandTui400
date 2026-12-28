@@ -182,12 +182,32 @@ The shared command block inspects presets and validates the project matrix.
 
 ## Lokale Prüfungen und Wartung / Local checks and maintenance
 
-Nach einem neuen Klon den versionierten Pre-Push-Hook installieren:
+Öffne nach dem Klonen den Ordner `Show-CommandTui400` mit der Datei `README.md`.
+Wähle den Block für dein System. Der erste Befehl richtet eine automatische
+Prüfung vor dem Hochladen ein. Die lokale Datei `STATS.md` fehlt in einem
+neuen Klon, weil Git sie ignoriert. Das Skript `init-stats` legt sie einmalig
+an. Die erste Messung erfasst den Stand vor dem Anlegen. Prüfe danach erneut.
+Der versionierte [Projektbericht](project-statistics.md) bleibt dabei unverändert.
+
+Open the cloned `Show-CommandTui400` folder containing `README.md`. Choose the
+block for your system. Its first command installs an automatic check before
+a push. Git ignores the local `STATS.md` file, so a new clone lacks it.
+The `init-stats` script creates it once. The first reading reflects the state
+before creation. Run the check again afterwards. The tracked
+[project report](project-statistics.md) stays unchanged.
+
+Verwende den vollständigen Projektpfad wie unten. Ohne Ziel erfasst das Skript
+auch andere Arbeitsbereiche. Direkt enthaltene Git-Projekte werden mit erfasst.
+Use the full project path as shown below. Without a target the script also
+covers other workspaces. Direct child Git projects are included.
 
 ```bash
 # macOS / Linux
 bash scripts/install-hooks.sh
 bash scripts/scan-agent-secrets.sh --fail-on-high .
+if [[ ! -e STATS.md ]]; then
+  bash scripts/init-stats.sh "$PWD"
+fi
 bash scripts/check-homogeneity.sh --dry-run --no-patch .
 bash scripts/render-project-statistics.sh --repo . --check-only
 ```
@@ -196,6 +216,9 @@ bash scripts/render-project-statistics.sh --repo . --check-only
 # Windows, PowerShell 7
 pwsh -NoProfile -File scripts/install-hooks.ps1
 pwsh -NoProfile -File scripts/scan-agent-secrets.ps1 -FailOnHigh
+if (-not (Test-Path -LiteralPath ./STATS.md)) {
+    pwsh -NoProfile -File scripts/init-stats.ps1 -WorkspaceName (Get-Location).Path
+}
 pwsh -NoProfile -File scripts/check-homogeneity.ps1 -TargetDir . -DryRun -NoPatch
 pwsh -NoProfile -File scripts/render-project-statistics.ps1 -Repo . -CheckOnly
 ```
@@ -295,6 +318,9 @@ separately. Closed hand-off #19 and its linked closeout evidence prove historica
 technical delivery, not current permission to start product work.
 
 **3. Basisprüfungen / Base checks**
+
+Fehlt `STATS.md`, kehre zur [Ersteinrichtung](#lokale-prüfungen-und-wartung--local-checks-and-maintenance) zurück.
+If `STATS.md` is missing, return to [initial setup](#lokale-prüfungen-und-wartung--local-checks-and-maintenance).
 
 ```bash
 # macOS / Linux
@@ -437,7 +463,7 @@ mapping. Five guidance files remain identical. Keyboard, screen-reader, Braille
 and text access form the accessibility baseline, with WCAG 2.2 AA where relevant.
 Statistics Profile 2 counts tracked text and Git activity, including imported
 governance and tools; it is not a measure of authored product code. References
-are80 and125 lines/workday after evidenced C# selection. Installing the statistics preset starts no
+are 80 and 125 lines/workday after evidenced C# selection. Installing the statistics preset starts no
 pilot and proves no AI time saving. Original local authoring added a ledger entry
 without committing. Authorized delivery uses a content commit, statistics rendering
 and a separate statistics commit.
