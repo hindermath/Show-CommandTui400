@@ -1,7 +1,16 @@
 # Show-CommandTui400
 
-Model Routing Governance **0.2.6** und Autonomous Run Governance **0.4.10**:
-Diese Lieferung aktualisiert die lokale Preset-Integration und den geprüften
+[Deutscher Lernweg](docs/lernweg.md) · [English introduction](README.en.md)
+
+Die Anwendung bringt eine textbasierte Oberfläche in deine PowerShell-Sitzung. Ein Manifest ist eine Datei mit Angaben zum Modul. Lies daraus die Mindestversion und den Namen des angebotenen Befehls.
+
+**Dein Einstieg ab dem ersten Ausbildungsjahr**
+
+[PowerShell-Modul und Sitzung](docs/lernweg.md) mit Startordner, Beispiel und Fehlerhilfe.
+Weiterlesen – [Bauen, laden und prüfen](./docs/lh01/development-setup.md).
+
+Früherer Stand / Earlier versions – Model Routing Governance **0.2.6** und Autonomous Run Governance **0.4.10**.
+Diese Lieferung aktualisierte die lokale Preset-Integration und den geprüften
 normalen Ausführungspfad. [Nachweis und Grenzen](docs/maintenance/model-routing-v026-installation.md).
 
 [GSDB 3.4.4: Pilotrollout / pilot rollout](docs/maintenance/gsdb-344-pilot-2026-10-20.md).
@@ -12,17 +21,17 @@ Eine OS/400-inspirierte, rein textbasierte Bedienoberfläche für PowerShell 7:
 Befehle finden, Parameter geführt ausfüllen und den fertigen Aufruf in der
 aktuellen Sitzung verwenden.
 
-**Projektstand: Konzept- und Anforderungsphase.** Die Level-2-Projektumgebung
+**Projektstand LH-01** – Der Einstieg in die PowerShell-Sitzung ist im Quellcode vorhanden. Die folgenden Beschreibungen von Suche und Formularen sind Ziele des Bedienkonzepts. Die Level-2-Projektumgebung
 auf Basis von [home-baseline](https://github.com/hindermath/home-baseline) ist
-eingerichtet. Das erste Lastenheft [LH-00](intakes/LH-00.md) liegt mit dem Authoring-Status `ReadyForReview` vor. Ein installierbares Cmdlet gibt es noch nicht. Die acht überarbeiteten Issues sind
+eingerichtet. Das erste Lastenheft [LH-00](intakes/LH-00.md) liegt mit dem Authoring-Status `ReadyForReview` vor. Das lokale Modul kannst du nach dem Build [importieren und prüfen](docs/lh01/development-setup.md). Die acht überarbeiteten Issues sind
 [veröffentlicht und geprüft](docs/issue-publication.md); Quellen und Grenzen stehen in der
 [Governance-Zuordnung](docs/intake-governance.md).
 
 An OS/400-inspired, text-only interface for PowerShell 7: find commands,
 enter parameters with guidance and use the prepared invocation in the current
-session. The project is in the concept and requirements phase. Its independent
+session. LH-01 includes the session entry point in source. Search and forms below describe design goals. Its independent
 Level-2 environment is configured. LH-00 has authoring status ReadyForReview;
-there is no installable cmdlet. The eight revised issues are published and verified (see the publication evidence above). The
+you can build and import the local module using the setup guide below. The eight revised issues are published and verified (see the publication evidence above). The
 linked governance mapping records sources and boundaries.
 
 ## Produktentwicklung / Product development
@@ -136,8 +145,7 @@ Prüfkommandos und offene Nachweise. Den aktuellen Ausführungsstatus zeigt
 [GitHub Actions](https://github.com/hindermath/Show-CommandTui400/actions).
 Die Einrichtung und ihre Prüfungen belegen noch keine Produktfunktion.
 
-Implementierungssprache, TUI-Framework, minimale PowerShell-Version und
-technische Sitzungsintegration werden im weiteren Verfahren entschieden.
+LH-01 verwendet C# 14 und Terminal.Gui 2.6.0. Das Cmdlet läuft in der aktuellen PowerShell-Sitzung ab Version 7.6.4.
 Die .NET-basierte Wartungs-TUI gehört zu home-baseline und legt die
 Produktarchitektur nicht fest.
 
@@ -150,8 +158,7 @@ bundled Home Baseline maintenance TUI. Main is protected and automatic Copilot
 reviews are configured. Eight existing issues provide requirements, acceptance
 criteria and linked dependencies. The development guide describes versions and
 checks; GitHub Actions shows current run status. Setup evidence proves no
-product function. Language, TUI framework, minimum PowerShell version and session
-integration remain open. The .NET maintenance TUI does not choose product architecture.
+product function. LH-01 uses C# 14 and Terminal.Gui 2.6.0. The cmdlet runs in the current PowerShell session from version 7.6.4. The .NET maintenance TUI does not choose product architecture.
 
 ## Entwicklungs- und Testumgebungen / Development and test environments
 
@@ -259,7 +266,7 @@ Zum Einstieg zuerst das [Bedienkonzept](docs/Bedienkonzept.md), anschließend
 den [Lastenheft-Plan](docs/Lastenheft-Plan.md) lesen. Das Lesen der Konzepte
 setzt weder ein GitHub-Konto noch einen KI-Agenten voraus; konkrete
 Lernaufträge bleiben gesondert festzulegen.
-Ein installierbares Cmdlet gibt es noch nicht. Workflowbegriffe werden bei
+Das lokale Modul kannst du nach dem Build [importieren und prüfen](docs/lh01/development-setup.md). Workflowbegriffe werden bei
 erster Verwendung erklärt.
 
 Start with the interaction concept and then the intake order. Reading these

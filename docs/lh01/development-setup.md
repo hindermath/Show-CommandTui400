@@ -1,5 +1,7 @@
 # Portable Produktentwicklung / Portable product development
 
+[Erste Übung – PowerShell-Modul und Sitzung](../lernweg.md) · [First exercise – PowerShell module and session](../lernweg.en.md)
+
 ## DE — Voraussetzungen und Einstieg
 
 Owner: Thorsten Hindermann. Stand: 2026-10-15. Für Auszubildende und andere
