@@ -256,26 +256,26 @@ Profil 2 verwendet Git-getrackte Textdateien und sichtbare Git-Aktivitaet. Die W
 
 | Kennzahl / Metric | Wert / Value |
 |---|---:|
-| Textbasis / Text base | 396410 lines |
+| Textbasis / Text base | 396446 lines |
 | Textdateien / Text files | 2899 |
 | Beobachtbarer Zeitraum / Observable period | 2026-01-04..2026-12-28 |
 | Aktivtage / Active days | 38 |
-| Relevante Commits / Relevant commits | 135 |
-| Zeilen je Aktivtag / Lines per active day | 10431.8 |
+| Relevante Commits / Relevant commits | 136 |
+| Zeilen je Aktivtag / Lines per active day | 10432.8 |
 | Peak-Tag im Fenster / Peak day in window | 2026-09-27 / 97728 |
 | Peak-Woche im Fenster / Peak week in window | 2026-10-04 / 159392 |
 | Laengste Serie / Longest streak | 8 days |
 | Speedup vs. 80 lines/day | 130.4x |
 | Speedup vs. 125 lines/day | 83.5x |
-| Methodik / Methodology | v2; source `09947d60afd1` |
+| Methodik / Methodology | v2; source `c5329d39d7dc` |
 
 ### Artefaktmix / Artifact Mix
 
 ```text
 Produktiv / Production          [#...................]   0.4% | 1690
 Tests                           [#...................]   2.9% | 11490
-Dokumentation / Documentation   [##############......]  71.3% | 282474
-Skripte / Scripts               [##..................]   8.8% | 35022
+Dokumentation / Documentation   [##############......]  71.3% | 282500
+Skripte / Scripts               [##..................]   8.8% | 35032
 Konfiguration / Configuration   [###.................]  16.5% | 65272
 Daten und Medien / Data and media [....................]   0.0% | 0
 Sonstiger Text / Other text     [#...................]   0.1% | 462
@@ -392,7 +392,7 @@ Die Faktoren vergleichen sichtbare Lieferdichte mit den dokumentierten manuellen
 Scale: 0..20000 lines/day
 Experienced manual [#...................] 80
 Thorsten solo      [#...................] 125
-Visible repository [##########..........] 10431.8
+Visible repository [##########..........] 10432.8
 ```
 
 Die gemeinsame Skala vergleicht Referenzen und sichtbare Lieferdichte. Sie schreibt die Git-Aktivitaet keiner Person oder KI pauschal zu.
@@ -418,6 +418,6 @@ DE: Das Fenster beginnt am 2026-01-04 und endet am 2026-12-28. Es enthaelt 38 ak
 | 2026-09 | 109576 |
 | 2026-10 | 296001 |
 | 2026-11 | 32137 |
-| 2026-12 | 6768 |
+| 2026-12 | 6808 |
 
 <!-- project-statistics-v2:end -->
